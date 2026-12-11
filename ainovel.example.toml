@@ -1,10 +1,10 @@
 # 复制为 ainovel.toml。这里只保存密钥环境变量名称，真实密钥填写到 .env。
-# 预算是两组 OpenAI Key 合计 USD 20；DeepSeek 单独 CNY 80。
-# 可以降低上限；程序同时保留用户本轮授权的硬上限，换 Key 不重置账本。
+# 预算是两组 OpenAI Key 合计 USD 100；DeepSeek 单独 CNY 80。
+# 可以降低上限；程序同时保留用户授权的硬上限，换 Key 不重置账本。
 data_dir = "~/.ainovel"
 
 [budgets]
-openai = 20
+openai = 100
 deepseek = 80
 
 [accounts.openai_1]

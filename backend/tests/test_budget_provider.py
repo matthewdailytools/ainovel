@@ -26,11 +26,12 @@ def test_two_keys_share_twenty_dollars_and_restart(settings):
     assert report[1]["remaining"] == 80
 
 
-def test_config_cannot_raise_authorized_cap(tmp_path, monkeypatch):
+@pytest.mark.parametrize(("configured", "expected"), [("20", "20"), ("100", "100"), ("500", "100")])
+def test_config_respects_authorized_cap(tmp_path, monkeypatch, configured, expected):
     path = tmp_path / "settings.toml"
-    path.write_text("[budgets]\nopenai=500\ndeepseek=800\n")
+    path.write_text(f"[budgets]\nopenai={configured}\ndeepseek=800\n")
     monkeypatch.setenv("AINOVEL_CONFIG", str(path))
-    assert Settings.load(tmp_path).limits == {"openai": Decimal("20"), "deepseek": Decimal("80")}
+    assert Settings.load(tmp_path).limits == {"openai": Decimal(expected), "deepseek": Decimal("80")}
 
 
 def test_per_task_limit_unknown_price_and_settlement(settings):

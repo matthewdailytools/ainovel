@@ -9,7 +9,7 @@ import tomllib
 from dotenv import load_dotenv
 
 ROOT = Path(__file__).resolve().parents[2]
-CAPS = {"openai": ("USD", Decimal("20")), "deepseek": ("CNY", Decimal("80"))}
+CAPS = {"openai": ("USD", Decimal("100")), "deepseek": ("CNY", Decimal("80"))}
 DEFAULT_MAX_INPUT_BYTES = 120_000
 CONTEXT_SAFETY_TOKENS = 4096
 

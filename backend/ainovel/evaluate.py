@@ -32,7 +32,10 @@ async def evaluate(args):
         "started": time(),
         "stage": args.stage,
         "chapters": args.chapters,
-        "user_caps": {"openai": "20 USD shared", "deepseek": "80 CNY"},
+        "user_caps": {
+            "openai": f"{settings.limits['openai']} USD shared",
+            "deepseek": f"{settings.limits['deepseek']} CNY",
+        },
         "fixture_sha256": hashlib.sha256(dumps(story).encode()).hexdigest(),
         "tasks": [],
         "human_acceptance": "unverified",
